@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IntelliHire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+  <main class="auth-page">
+    <section class="auth-hero">
+      <div class="brand-mark">
+        <span class="brand-icon">IH</span>
+        <span>IntelliHire</span>
+      </div>
+
+      <div class="auth-copy">
+        <h1>Hire with sharper signals.</h1>
+        <p>Screen resumes, match skills to job descriptions, and manage applications with a focused hiring workflow.</p>
+      </div>
+
+      <div class="auth-metrics">
+        <div class="metric-tile">
+          <strong>Smart</strong>
+          <span>Resume matching</span>
+        </div>
+        <div class="metric-tile">
+          <strong>Role</strong>
+          <span>Applicant or employer</span>
+        </div>
+        <div class="metric-tile">
+          <strong>OTP</strong>
+          <span>Email verification</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <p class="eyebrow">Create Account</p>
+        <h2>Sign up with email</h2>
+        <p class="subtle">Create a password now. You will use the same email and password to login later.</p>
+
+        <form class="form-stack" action="/signup" method="post">
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" placeholder="name@example.com" required>
+          </label>
+
+          <label class="field">
+            <span>Create Password</span>
+            <input name="password" type="password" placeholder="Create your password" required>
+          </label>
+
+          <label class="field">
+            <span>Sign Up As</span>
+            <select name="role" required>
+              <option value="applicant">Applicant</option>
+              <option value="employer">Employer</option>
+            </select>
+          </label>
+
+          <button class="button full" type="submit">Create Account</button>
+        </form>
+
+        <div class="divider">or</div>
+
+        <p class="eyebrow">Welcome Back</p>
+        <h2>Login</h2>
+        <p class="subtle">Use the email, password, and role you selected during signup.</p>
+
+        <form class="form-stack" action="/login" method="post">
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" placeholder="name@example.com" required>
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input name="password" type="password" placeholder="Enter your password" required>
+          </label>
+
+          <label class="field">
+            <span>Login As</span>
+            <select name="role" required>
+              <option value="applicant">Applicant</option>
+              <option value="employer">Employer</option>
+            </select>
+          </label>
+
+          <button class="button secondary full" type="submit">Login</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

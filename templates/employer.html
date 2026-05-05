@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employer Dashboard | IntelliHire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mark">
+          <span class="brand-icon dark">IH</span>
+          <span>IntelliHire</span>
+        </div>
+        <div class="top-actions">
+          <span>Employer Dashboard</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="page-head">
+        <div>
+          <p class="eyebrow">Hiring Console</p>
+          <h1>Manage job postings</h1>
+          <p class="subtle">Create structured job posts and review applicant resume requests from one dashboard.</p>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>Your jobs</span>
+          <strong>{{ jobs|length }}</strong>
+        </div>
+        <div class="stat-card">
+          <span>Applications</span>
+          <strong>{{ applications|length }}</strong>
+        </div>
+        <div class="stat-card">
+          <span>Screening mode</span>
+          <strong>Structured</strong>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <aside class="panel">
+          <p class="eyebrow">New Role</p>
+          <h2>Post a job</h2>
+          <p class="subtle">Fill the required fields so applicants can be matched against experience, education, and skills.</p>
+
+          <form class="form-stack" action="/post_job" method="post">
+            <label class="field">
+              <span>Job Title</span>
+              <input name="title" placeholder="Frontend Developer" required>
+            </label>
+
+            <label class="field">
+              <span>Minimum Experience</span>
+              <input name="experience_years" type="number" min="0" placeholder="3" required>
+            </label>
+
+            <label class="field">
+              <span>Education</span>
+              <select name="education" required>
+                <option value="btech">B.Tech</option>
+                <option value="mtech">M.Tech</option>
+                <option value="bca">BCA</option>
+                <option value="mca">MCA</option>
+                <option value="graduate">Graduate</option>
+                <option value="post graduate">Post Graduate</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Job Type</span>
+              <select name="job_type" required>
+                <option value="full time">Full Time</option>
+                <option value="part time">Part Time</option>
+                <option value="internship">Internship</option>
+                <option value="contract">Contract</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Salary / Stipend</span>
+              <input name="salary" placeholder="₹25,000/month or ₹6 LPA" required>
+            </label>
+
+            <label class="field">
+              <span>Job Description</span>
+              <textarea name="description" placeholder="Mention required skills like python, sql, flask, api, machine learning." required></textarea>
+            </label>
+
+            <label class="field">
+              <span>Special Note</span>
+              <textarea name="note" placeholder="Add anything extra for applicants, such as work location, shift timing, or portfolio requirements."></textarea>
+            </label>
+
+            <button class="button full" type="submit">Post Job</button>
+          </form>
+        </aside>
+
+        <section>
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Pipeline</p>
+              <h2>Your jobs</h2>
+            </div>
+          </div>
+
+          {% if jobs %}
+          <div class="jobs-grid">
+            {% for job in jobs %}
+            <article class="job-card">
+              <div class="job-meta">
+                <span class="pill">Role ID {{ job[0] }}</span>
+                <span class="pill">{{ job[5] }}</span>
+                <span class="pill">{{ job[4] }}</span>
+              </div>
+
+              <h3>{{ job[1] }}</h3>
+              <p>{{ job[2] }}</p>
+
+              <div class="job-detail-grid">
+                <div>
+                  <span>Experience</span>
+                  <strong>{{ job[3] }} yrs</strong>
+                </div>
+                <div>
+                  <span>Education</span>
+                  <strong>{{ job[4] }}</strong>
+                </div>
+                <div>
+                  <span>Job Type</span>
+                  <strong>{{ job[5] }}</strong>
+                </div>
+                <div>
+                  <span>Salary / Stipend</span>
+                  <strong>{{ job[6] }}</strong>
+                </div>
+              </div>
+
+              {% if job[7] %}
+              <div class="job-note">
+                <span>Special Note</span>
+                <p>{{ job[7] }}</p>
+              </div>
+              {% endif %}
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="empty-state">
+            <strong>No jobs posted yet</strong>
+            <p class="subtle">Create your first role to start collecting resume matches.</p>
+          </div>
+          {% endif %}
+        </section>
+      </section>
+
+      <section class="panel applications-panel">
+        <p class="eyebrow">Applications</p>
+        <h2>Resume requests</h2>
+
+        {% if applications %}
+        <div class="applications-list">
+          {% for app in applications %}
+          <div class="application-card">
+            <div>
+              <span class="pill">{{ app[5] }}</span>
+              <h3>{{ app[1] }}</h3>
+              <p class="subtle">Score: {{ app[3] }}% | Status: {{ app[4] }}</p>
+              <a href="{{ url_for('static', filename='resumes/' ~ app[2]) }}" target="_blank">View Resume</a>
+            </div>
+
+            <div class="application-actions">
+              <a class="button" href="/update/{{ app[0] }}/accepted">Accept</a>
+              <a class="button secondary" href="/update/{{ app[0] }}/rejected">Reject</a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="subtle">No applications received yet.</p>
+        {% endif %}
+      </section>
+    </main>
+  </div>
+</body>
+</html>

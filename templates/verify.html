@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify OTP | IntelliHire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <main class="otp-page">
+    <section class="otp-card">
+      <div class="brand-mark center">
+        <span class="brand-icon dark">IH</span>
+        <span>IntelliHire</span>
+      </div>
+
+      <p class="eyebrow top-space">Verification</p>
+      <h1>Enter your OTP</h1>
+      <p class="subtle">We sent a one-time code to your email address.</p>
+
+      <form class="form-stack" action="/verify" method="post">
+        <label class="field">
+          <span>OTP Code</span>
+          <input name="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required>
+        </label>
+
+        <button class="button full" type="submit">Verify Account</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

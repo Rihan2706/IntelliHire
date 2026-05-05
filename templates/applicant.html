@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applicant Dashboard | IntelliHire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mark">
+          <span class="brand-icon dark">IH</span>
+          <span>IntelliHire</span>
+        </div>
+        <div class="top-actions">
+          <span>Applicant Dashboard</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="page-head">
+        <div>
+          <p class="eyebrow">Opportunities</p>
+          <h1>Available jobs</h1>
+          <p class="subtle">Upload your PDF resume to compare your profile against each job requirement.</p>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>Open roles</span>
+          <strong>{{ jobs|length }}</strong>
+        </div>
+        <div class="stat-card">
+          <span>Resume format</span>
+          <strong>PDF</strong>
+        </div>
+        <div class="stat-card">
+          <span>Match output</span>
+          <strong>Live</strong>
+        </div>
+      </section>
+
+      {% if jobs %}
+      <section class="jobs-grid applicant">
+        {% for job in jobs %}
+        <article class="job-card">
+          <div>
+            <div class="job-meta">
+              <span class="pill">Role ID {{ job[0] }}</span>
+              <span class="pill">{{ job[5] }}</span>
+              <span class="pill">{{ job[4] }}</span>
+            </div>
+
+            <h3>{{ job[1] }}</h3>
+          </div>
+
+          <p>{{ job[2] }}</p>
+
+          <div class="job-detail-grid">
+            <div>
+              <span>Experience</span>
+              <strong>{{ job[3] }} yrs</strong>
+            </div>
+            <div>
+              <span>Education</span>
+              <strong>{{ job[4] }}</strong>
+            </div>
+            <div>
+              <span>Job Type</span>
+              <strong>{{ job[5] }}</strong>
+            </div>
+            <div>
+              <span>Salary / Stipend</span>
+              <strong>{{ job[6] }}</strong>
+            </div>
+          </div>
+
+          {% if job[7] %}
+          <div class="job-note">
+            <span>Special Note</span>
+            <p>{{ job[7] }}</p>
+          </div>
+          {% endif %}
+
+          <form action="/apply/{{ job[0] }}" method="post" enctype="multipart/form-data">
+            <div class="file-row">
+              <input type="file" name="resume" accept=".pdf" required>
+              <button class="button" type="submit">Apply</button>
+            </div>
+          </form>
+        </article>
+        {% endfor %}
+      </section>
+      {% else %}
+      <section class="empty-state">
+        <strong>No jobs posted yet</strong>
+        <p class="subtle">New opportunities will appear here as employers publish them.</p>
+      </section>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>

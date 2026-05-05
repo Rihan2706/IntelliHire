@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Match Result | IntelliHire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mark">
+          <span class="brand-icon dark">IH</span>
+          <span>IntelliHire</span>
+        </div>
+        <div class="top-actions">
+          <span>Resume Match Result</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page result-page">
+      <section class="page-head">
+        <div>
+          <p class="eyebrow">Application Analysis</p>
+          <h1>Your resume match score</h1>
+          <p class="subtle">Review your score first. Apply only if you want to send this resume to the employer.</p>
+        </div>
+
+        <a class="button secondary" href="/dashboard">Back to Jobs</a>
+      </section>
+
+      <section class="result-grid">
+        <div class="result-card chart-card">
+          <img
+            class="result-chart-img"
+            src="{{ url_for('static', filename=chart_filename) }}"
+            alt="Resume match pie chart"
+          >
+
+          <div class="chart-legend">
+            <div>
+              <span class="legend-dot matched"></span>
+              Matched
+            </div>
+            <div>
+              <span class="legend-dot missing"></span>
+              Missing
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card score-summary">
+          <p class="eyebrow">Score Summary</p>
+
+          <h2>
+            {% if score >= 75 %}
+              Strong match
+            {% elif score >= 45 %}
+              Partial match
+            {% else %}
+              Low match
+            {% endif %}
+          </h2>
+
+          <p class="subtle">
+            {% if score >= 75 %}
+              Your resume aligns well with this role. You meet most of the job requirements.
+            {% elif score >= 45 %}
+              Your resume matches some requirements, but improving the missing areas may strengthen your application.
+            {% else %}
+              This role may need more skills or qualifications than your resume currently shows.
+            {% endif %}
+          </p>
+
+          <div class="result-stats">
+            <div>
+              <span>Final Score</span>
+              <strong>{{ score }}%</strong>
+            </div>
+
+            <div>
+              <span>Skills Found</span>
+              <strong>{{ found|length }}</strong>
+            </div>
+
+            <div>
+              <span>Resume Experience</span>
+              <strong>{{ resume_experience|default(0) }} yrs</strong>
+            </div>
+
+            <div>
+              <span>Experience Check</span>
+              <strong>
+                {% if experience_passed %}
+                  Passed
+                {% else %}
+                  Failed
+                {% endif %}
+              </strong>
+            </div>
+
+            <div>
+              <span>Required Education</span>
+              <strong>{{ required_education|default("Not specified") }}</strong>
+            </div>
+
+            <div>
+              <span>Education Check</span>
+              <strong>
+                {% if education_passed %}
+                  Passed
+                {% else %}
+                  Failed
+                {% endif %}
+              </strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {% if can_apply %}
+      <section class="result-card apply-confirm-card">
+        <p class="eyebrow">Next Step</p>
+        <h2>Do you want to apply?</h2>
+        <p class="subtle">Your application and resume will be sent to the employer for review.</p>
+
+        <form action="/confirm_apply" method="post">
+          <button class="button full" type="submit">Apply Now</button>
+        </form>
+      </section>
+      {% endif %}
+
+      <section class="skills-grid">
+        <div class="result-card">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Matched</p>
+              <h2>Skills found</h2>
+            </div>
+          </div>
+
+          {% if found %}
+          <div class="skill-list">
+            {% for skill in found %}
+            <span class="skill-pill found">{{ skill }}</span>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="subtle">No required skills were found in your resume.</p>
+          {% endif %}
+        </div>
+
+        <div class="result-card">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Improve</p>
+              <h2>Missing skills</h2>
+            </div>
+          </div>
+
+          {% if missing %}
+          <div class="skill-list">
+            {% for skill in missing %}
+            <span class="skill-pill missing">{{ skill }}</span>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="subtle">No required skills are missing.</p>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
