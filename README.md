@@ -1,1 +1,9 @@
 # IntelliHire
+
+STRUCTURE:
+The project follows a modular Flask structure. app.py handles routing, user sessions, database operations, job posting, resume upload, result generation, and application status updates. init_db.py creates the SQLite database tables. resume_matcher.py extracts PDF resume text and calculates match percentage based on skills, education, and experience. utils/otp.py handles OTP generation, while utils/email.py sends OTP, signup, and application status emails. The templates folder contains all HTML pages, and the static folder contains CSS, uploaded resumes, and generated pie chart images.
+
+ABOUT THE PROJECT AND IT'S WORKING:
+IntelliHire is a Flask-based resume screening and job application system with separate login roles for applicants and employers. A user signs up using an email, password, and selected role, verifies the account through an OTP sent by email, and then logs in using the same credentials. Employers can post structured job openings by entering details such as job title, required experience, education, job type, salary/stipend, job description, and special notes. These job posts are stored in a SQLite database and displayed to applicants on their dashboard.
+
+Applicants can view available jobs and upload their PDF resume to check how well it matches a selected job before applying. The system extracts resume text using PyPDF2 and compares it with the job requirements, including skills, education, and experience. A match percentage is calculated and displayed with a pie chart generated using Matplotlib, along with matched and missing requirements. After reviewing the score, the applicant can choose to apply. The application is then sent to the employer dashboard, where the employer can view the applicant’s resume, check the match score, and accept or reject the application. Email notifications are sent for OTP verification, successful signup, and application status updates.
